@@ -1,0 +1,345 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<body></body>
+<div style="
+    text-align:center;
+    padding:22px;
+    background: linear-gradient(135deg, #d85b8c, #e8a0b8);
+    color:white;
+    border-radius:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.20);
+    margin-bottom:20px;
+    font-family:'Segoe UI', sans-serif;
+">
+
+    <h1 style="
+        margin:0;
+        font-size:clamp(16px, 2.5vw, 24px);
+        font-weight:bold;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    ">
+        การวิเคราะห์รูปแบบการกระจายตัวของจุดและการเข้าถึงสถานพยาบาล ในจังหวัดแม่ฮ่องสอน
+    </h1>
+
+    <p style="
+        margin-top:8px;
+        font-size:14px;
+        opacity:0.95;
+        letter-spacing:1px;
+    ">
+        Spatial Analysis & Hospital Accessibility Web Map
+    </p>
+
+<body>
+</div>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Dashboard</title>
+
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #f8fafc);
+    margin: 0;
+}
+
+/* ===== GRID ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+.card iframe {
+    width: 100%;
+    height: 260px;
+    border: none;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: #4A90E2;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== HIGHLIGHT ===== */
+.highlight {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #fff5f5, #ffe3e3);
+    border: 3px solid #d85b8c;
+}
+
+.highlight::before {
+    content: "⭐";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #d85b8c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.highlight iframe {
+    height: 320px;
+}
+
+.highlight-btn {
+    background: linear-gradient(135deg, #d85b8c, #e8a0b8);
+}
+
+/* ===== FLOATING INFO ===== */
+.info-box {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 340px;
+    background: linear-gradient(135deg, #2c7a7b, #38b2ac);
+    color: white;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* ===== FULLSCREEN ===== */
+.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: none;
+}
+
+.fullscreen iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close-full {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-grid">
+
+    <!-- อำเภอ -->
+    <div class="card" onclick="openFull('https://datastudio.google.com/reporting/c60779b2-dc10-4c2e-996e-b02a0b924bfe/page/bHOzF')">
+        <iframe src="https://datastudio.google.com/embed/reporting/c60779b2-dc10-4c2e-996e-b02a0b924bfe/page/bHOzF"></iframe>
+        <div class="btn">อำเภอ</div>
+    </div>
+
+    <!-- ประชากร/อำเภอ -->
+    <div class="card" onclick="openFull('https://datastudio.google.com/reporting/828e1b55-ea84-4612-8bc5-429e76236adb/page/qbOzF')">
+        <iframe src="https://datastudio.google.com/embed/reporting/828e1b55-ea84-4612-8bc5-429e76236adb/page/qbOzF"></iframe>
+        <div class="btn">จำนวนประชากร/อำเภอ</div>
+    </div>
+
+    <!-- ตำบล -->
+    <div class="card" onclick="openFull('https://datastudio.google.com/reporting/a2561b42-d788-43ed-af6c-67315d1e08b9/page/uejzF')">
+        <iframe src="https://datastudio.google.com/embed/reporting/a2561b42-d788-43ed-af6c-67315d1e08b9/page/uejzF"></iframe>
+        <div class="btn">ตำบล</div>
+    </div>
+
+    <!-- ประชากร/ตำบล -->
+    <div class="card" onclick="openFull('https://datastudio.google.com/reporting/05503eb1-5286-4af2-acff-708287dea057/page/2UjzF')">
+        <iframe src="https://datastudio.google.com/embed/reporting/05503eb1-5286-4af2-acff-708287dea057/page/2UjzF"></iframe>
+        <div class="btn">จำนวนประชากร/ตำบล</div>
+    </div>
+
+    <!-- ⭐ สถานพยาบาล -->
+    <div class="card highlight" onclick="openFull('https://datastudio.google.com/embed/reporting/10660e88-f5d7-4602-85f1-fc1f4c0dc1d0/page/LSOzF')">
+        <iframe src="https://datastudio.google.com/embed/reporting/10660e88-f5d7-4602-85f1-fc1f4c0dc1d0/page/LSOzF"></iframe>
+        <div class="btn highlight-btn">🏥 สถานพยาบาล</div>
+    </div>
+
+</div>
+
+<!-- กล่องลอย -->
+<div class="info-box">
+    <span class="close-btn" onclick="this.parentElement.style.display='none'">×</span>
+    <h3>🏥 การเข้าถึงสถานพยาบาล</h3>
+    <p>
+        "สถานพยาบาล" คือสถานที่ที่เป็นศูนย์กลางในการดูแลรักษาสุขภาพและช่วยชีวิตผู้คน 
+        ไม่ว่าจะเป็นโรงพยาบาล คลินิก หรือศูนย์บริการสาธารณสุขระดับชุมชน 
+        การเข้าถึงได้อย่างรวดเร็วถือเป็นปัจจัยสำคัญในเหตุฉุกเฉิน 
+        การรู้ตำแหน่ง เส้นทาง และเวลาเดินทาง 
+        ช่วยลดความสูญเสียและเพิ่มโอกาสในการรักษา
+    </p>
+</div>
+
+
+<!-- FULLSCREEN -->
+<div class="fullscreen" id="fullscreen">
+    <span class="close-full" onclick="closeFull()">×</span>
+    <iframe id="fullFrame"></iframe>
+</div>
+
+
+
+<div style="
+    background:#fff7fa;
+    border-left:6px solid #d85b8c;
+    padding:18px 22px;
+    border-radius:14px;
+    font-family:'Segoe UI', sans-serif;
+    color:#444;
+    line-height:1.8;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    margin-top:20px;
+">
+
+    <h2 style="
+        margin-top:0;
+        color:#c44574;
+        font-size:22px;
+    ">
+        การจัดเตรียมข้อมูลด้วย SQL
+    </h2>
+
+    <p style="margin-bottom:10px;">
+        งานศึกษานี้ได้ทำการรวบรวมข้อมูลตำแหน่งสถานพยาบาลและข้อมูลเชิงพื้นที่ที่เกี่ยวข้อง 
+        จากนั้นนำข้อมูลเข้าสู่ระบบฐานข้อมูล SQL เพื่อจัดการและคัดกรองข้อมูลก่อนนำไปวิเคราะห์เชิงพื้นที่
+    </p>
+
+    <p style="margin-bottom:10px;">
+        กระบวนการจัดการข้อมูลประกอบด้วยการตรวจสอบความถูกต้องของข้อมูล 
+        การลบข้อมูลที่ซ้ำซ้อน การปรับข้อมูลระบบพิกัดให้เป็นมาตรฐานเดียวกัน 
+        และการคัดเลือกเฉพาะข้อมูลที่เกี่ยวข้องกับพื้นที่ศึกษา 
+        
+    </p>
+
+    <p style="margin-bottom:0;">
+        หลังจากผ่านการจัดเตรียมข้อมูลแล้ว 
+        จึงนำข้อมูลดังกล่าวไปใช้ในการวิเคราะห์รูปแบบการกระจายตัวของจุด 
+        และการเข้าถึงสถานพยาบาลในพื้นที่จังหวัดแม่ฮ่องสอน
+    </p>
+
+</div>
+<br>
+
+<center>
+    <img src="bivariate.jpg" alt="bivariate" style="width: 60%;">
+</center>
+
+<div style="
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #f3e7ff, #e0c3fc);
+    border-left: 6px solid #8e44ad;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-size: 15px;
+    line-height: 1.8;
+">
+
+<b>ผลการวิเคราะห์</b><br><br>
+
+จากการวิเคราะห์ความสัมพันธ์เชิงพื้นที่ระหว่างความหนาแน่นประชากรและสถานพยาบาล 
+พบว่าพื้นที่ส่วนใหญ่ของจังหวัดเป็นโทนสีม่วงอ่อนไปจนถึงม่วงเข้ม 
+แสดงให้เห็นว่าการกระจายตัวของสถานพยาบาลในจังหวัดแม่ฮ่องสอนมีความสัมพันธ์กับการกระจายตัวของประชากรในหลายพื้นที่ 
+แต่ยังมีบางตำบลที่มีจำนวนสถานพยาบาลไม่สอดคล้องกับความหนาแน่นประชากร 
+และในบางตำบลเช่น ตำบลกองก๋อย ตำบลสบป่อง 
+ที่มีจำนวนสถานพยาบาลไม่เพียงพอต่อความหนาแน่นของจำนวนประชากร 
+ซึ่งสามารถใช้เป็นข้อมูลประกอบการวางแผนด้านสาธารณสุขและการเข้าถึงบริการทางการแพทย์ในอนาคตได้
+
+</div>
+
+<br>
+<div style="
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:20px;
+    font-family:'Segoe UI', sans-serif;
+">
+
+    <!-- ปุ่ม Web Map -->
+    <a href="service_area.html" style="
+        text-decoration:none;
+        padding:14px 22px;
+        background:linear-gradient(135deg,#d85b8c,#e8a0b8);
+        color:white;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        font-weight:bold;
+        transition:0.2s;
+    ">
+        🌐 แผนที่แสดงการเข้าถึงสถานพยาบาล 1-5 กิโลเมตร
+    </a>
+
+    <!-- ปุ่ม สถิติ -->
+    <a href="statistics.html" style="
+        text-decoration:none;
+        padding:14px 22px;
+        background:linear-gradient(135deg,#6a5acd,#9a8cff);
+        color:white;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        font-weight:bold;
+        transition:0.2s;
+    ">
+        📊 การวิเคราะห์เชิงสถิติ
+    </a>
+
+</div>
+<br>
+</html>
+        

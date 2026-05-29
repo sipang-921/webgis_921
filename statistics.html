@@ -1,0 +1,233 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Map Comparison</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 40px;
+}
+
+/* จัดกลาง */
+.wrapper {
+    display: flex;
+    justify-content: center;
+}
+/* แถวของการ์ด */
+.row {
+    display: flex;
+    gap: 30px; /* ระยะห่างระหว่างการ์ด */
+}
+
+
+/* การ์ด */
+.card {
+    width: 850px;
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* หัวข้อ */
+.header {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ซ้ายขวา */
+.row {
+    display: flex;
+    gap: 20px; /* 🔥 ช่องว่างระหว่างรูป */
+}
+
+/* แต่ละฝั่ง */
+.col {
+    width: 50%;
+}
+
+/* รูป */
+.col img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.col img:hover {
+    transform: scale(1.03);
+}
+
+/* เนื้อหา */
+.content {
+    padding-top: 10px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal img {
+    display: block;
+    margin: auto;
+    max-width: 90%;
+    max-height: 80%;
+}
+
+.modal:target {
+    display: block;
+}
+
+/* ปิด */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="card">
+
+    <div class="header">
+        การวิเคราะห์เชิงสถิติ
+    </div>
+
+    <div class="row">
+
+        <!-- ซ้าย -->
+        <div class="col">
+            <a href="#img1">
+                <img src="stat.png">
+            </a>
+            <div class="content">
+                <div class="title">การวิเคราะห์การกระจายตัวของสถานพยาบาล</div>
+                <div class="desc">
+                    แแผนที่แสดงตำแหน่งของสถานพยาบาลในพื้นที่ศึกษา 
+                    เพื่อวิเคราะห์รูปแบบการกระจายตัว ว่ามีการกระจุกตัวหรือกระจายตัว และสามารถใช้ประเมินความครอบคลุมของการให้บริการด้านสาธารณสุข
+                </div>
+            </div>
+        </div>
+
+        <!-- ขวา -->
+        <div class="col">
+            <a href="#img2">
+                <img src="kernel_t.png">
+            </a>
+            <div class="content">
+                <div class="title">ความหนาแน่น (Kernel Density)</div>
+                <div class="desc">
+                   แผนที่แสดงค่าความหนาแน่นของสถานพยาบาลโดยใช้เทคนิค Kernel Density 
+                   เพื่อระบุพื้นที่ที่มีความหนาแน่นสูงและต่ำ ช่วยให้เห็นจุดศูนย์กลางของการให้บริการและพื้นที่ที่อาจเข้าไม่ถึง
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<!-- Modal 1 -->
+<div id="img1" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="stat.png">
+</div>
+
+<!-- Modal 2 -->
+<div id="img2" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="kernel.png">
+</div>
+
+</body>
+</html>
+<br>
+<div style="
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:20px;
+    font-family:'Segoe UI', sans-serif;
+">
+
+    <!-- ปุ่ม Home -->
+    <a href="index.html" style="
+        text-decoration:none;
+        padding:14px 22px;
+        background:linear-gradient(135deg,#6a5acd,#9a8cff);
+        color:white;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        font-weight:bold;
+        transition:0.2s;
+    ">
+        🏠 Home
+    </a>
+
+    <!-- ปุ่ม Web Map -->
+    <a href="service_area.html" style="
+        text-decoration:none;
+        padding:14px 22px;
+        background:linear-gradient(135deg,#d85b8c,#e8a0b8);
+        color:white;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        font-weight:bold;
+        transition:0.2s;
+    ">
+        🌐 แผนที่แสดงการเข้าถึงสถานพยาบาล 1-5 กิโลเมตร
+    </a>
+
+</div>
+
+</body>
+</html>
+
+</body>
+</html>
